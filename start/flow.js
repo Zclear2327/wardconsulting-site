@@ -600,12 +600,11 @@ function result(h) {
   h.appendChild(el("h1", null, "You made the jump. Your free email helper is set up."));
   h.appendChild(shipFilm("mission-3-arrival-family", "You made the jump"));
   h.appendChild(el("a", { class: "linkbtn go", href: "https://zclear2327.github.io/grow-with-ai/train/grok/" }, "Start the free Grok training"));
+  var mailBox = el("div", { class: "note" }); capture(mailBox, tr); h.appendChild(mailBox); // shown open near the top (Chris 2026-12-14: "add the optional email field to both setup forms")
   var more = el("details", { class: "stuck" }); more.appendChild(el("summary", null, "Want more helpers? See the plans"));
   more.appendChild(el("p", null, "Starter ($99 a month) adds 1 paid agent. Pro ($99.99) adds all 4. Cancel anytime."));
   more.appendChild(el("a", { href: "https://zclear2327.github.io/grow-with-ai/packages/" }, "See the plans"));
   h.appendChild(more);
-  var mail = el("details", { class: "stuck" }); mail.appendChild(el("summary", null, "Email me these steps"));
-  capture(mail, tr); h.appendChild(mail);
   var nav = el("div", { class: "nav" });
   var rs = el("button", { class: "back", type: "button" }, "Start over");
   rs.onclick = function () { if (!confirm("Clear your answers and start again?")) return; clearAll(); render(); };
@@ -620,7 +619,7 @@ function copy(txt, pre, btn) {
 }
 
 function capture(h, tr) {
-  h.appendChild(el("h2", null, "Want the steps by email and a check-in in a week?"));
+  h.appendChild(el("h2", null, "Optional: want the steps by email and a check-in in a week?"));
   var f = el("form", { novalidate: "novalidate" });
   var l1 = el("label", { class: "fl", for: "fn" }, "First name (optional)"); var fn = el("input", { id: "fn", type: "text", maxlength: "40", autocomplete: "given-name" });
   var l2 = el("label", { class: "fl", for: "em", style: "margin-top:12px" }, "Your email"); var em = el("input", { id: "em", type: "email", autocomplete: "email", required: "required" });
